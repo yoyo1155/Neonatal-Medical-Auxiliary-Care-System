@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>登入介面</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js"
+        integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+"
+        crossorigin="anonymous"></script>
+    <!--圖標-->
+    <link rel="stylesheet" href="/stylesheets/login.css" type="text/css">
+
+  </head>
+  <body>
+    <h1>新生兒肺部醫療照護系統</h1>
+    <h5>讓我們節省更多時間，提高診斷之準確率，一起拯救更多的生命</h5>
+
+    <form action="/authenticate" class="b" method="post">
+        <input id="inp1" type="text" name="acct" placeholder="帳號" /><br>
+        <input id="inp2" type="password" name="pw" placeholder="密碼" /><br>
+        <button class="" type="submit" > 登入 </button><br><br><br><br><br>
+        <a href="/forgetPW">忘記帳號</a><br><br><br>
+        <a href="/register"><input type="button" value="建立帳號" id="g"></a><br><br><br>
+        <font color="#FF0000">
+          <%if(typeof message !== 'undefined' && message) {%>
+            <%=message%>
+          <%}%>
+        </font>
+    </form>
+  </body>
+</html>

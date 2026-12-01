@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+	<head>
+	<title>病患檔案管理</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KyZXEAg3QhqLMpG8r+8fhAXLRk2vvoC2f3B09zVXn8CA5QIVfZOJ3BCsw2P0p/We" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous"></script>
+	<script src = "https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"> </script>
+	<script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js" integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="/stylesheets/style2.css" type="text/css">
+		
+	</head>
+	<body>
+		<div class="container">
+			<h1>病患檔案管理</h1>
+			<hr class="hr1">
+
+			<div class="acctDiv">
+				<%if(typeof user !== 'undefined' && user) {%>
+					<img src="<%=user.pic%>">
+				<%}%>
+				<br>
+				<a href="/logout"><input type="button" value="登出"></a>
+			</div>
+
+			<div class="wrap">
+				<div class="search">
+					<form action="/patient/search" method="post">
+						<input class="search-bar" type="text" name="search" id="search" placeholder="患者ID搜索">
+						<button class="search-btn" type="submit"><i class="fas fa-search"></i></button>
+					</form>
+				</div>
+			</div>
+			<img src="/images/baby.png" id="n">
+
+			<form class="b">
+				<a href="/index"><input type="button" value="首頁"></a><br><br><br>
+				<a href="/user/profile"><input type="button" value="個人資料"></a><br><br><br>
+				<a href="/patient/list"><input type="button" value="病患檔案管理"></a><br><br><br>
+				<a href="/patient/edit"><input type="button" value="新增病患資料"></a><br><br><br>
+			</form>
+
+			<form class="result">
+				<%if((typeof allPatient !== 'undefined' && allPatient && allPatient.length != 0)){%>
+					<table>
+						<tr>
+							<th>患者姓名 </th>
+							<th>患者ID</th>
+							<th>創建時間</th>
+							<th>第一次資料</th>
+							<th>第二次資料</th>
+							<th>是否好轉</th>
+						</tr>
+						<% for(var i=0; i<allPatient.length; i++) { %>
+							<tr>
+								<td><%=allPatient[i].name%></td>
+								<td>
+									<a href="/patient/edit/<%=allPatient[i].id%>"><%=allPatient[i].id%></a>
+								</td>
+								<td><%=allPatient[i].createdAt%></td>
+								<td>
+									<%if(allPatient[i].MedicalRecords.length < 1) {%>
+										<a href="/patient/medicalRecord/<%=allPatient[i].id%>">建立</a>
+									<%}else if(allPatient[i].MedicalRecords.length >= 1){%>
+										<a href="/patient/medicalRecord/<%=allPatient[i].id%>">已生成</a>
+									<%}%>
+								</td>
+								<td>
+									<%if(allPatient[i].MedicalRecords.length < 2) {%>
+										<a href="/patient/medicalRecord/<%=allPatient[i].id%>">建立</a>
+									<%}else if(allPatient[i].MedicalRecords.length == 2){%>
+										<a href="/patient/medicalRecord/<%=allPatient[i].id%>">已生成</a>
+									<%}%>
+								</td>
+								<td>
+									<%if(allPatient[i].MedicalRecords.length < 2 || allPatient[i].MedicalRecords.length > 2) {%>
+										<%="N/A"%>
+									<%}else if(allPatient[i].MedicalRecords.length == 2){%>
+										<%if(allPatient[i].MedicalRecords[0].Result.id == 1 && allPatient[i].MedicalRecords[1].Result.id == 1 ){%>
+											<%="皆正常"%>
+										<%}else if(allPatient[i].MedicalRecords[0].Result.id == 1 && allPatient[i].MedicalRecords[1].Result.id == 2 ){%>
+											<%="惡化"%>
+										<%}else if(allPatient[i].MedicalRecords[0].Result.id == 2 && allPatient[i].MedicalRecords[1].Result.id == 1 ){%>
+											<%="好轉"%>
+										<%}else if(allPatient[i].MedicalRecords[0].Result.id == 2 && allPatient[i].MedicalRecords[1].Result.id == 2 ){%>
+											<%="皆不正常"%>
+										<%}%>
+									<%}%>
+								</td>
+							</tr>
+						<% } %>
+					</table>
+				<%}else{%>
+					<table>
+						<tr>
+							<td>
+								查無資料
+							</td>
+						</tr>
+					</table>
+				<%}%>
+
+				<nav aria-label="Page navigation">
+					<ul class="pagination">
+						<%if(((maxPage == 1) && (nowPage == 1)) || (maxPage == 0)) {%>
+							<li class="page-item disabled">
+								<a class="page-link" href="#" tabindex="-1">最前頁</a>
+							</li>
+							<li class="page-item disabled">
+								<a class="page-link" href="#" tabindex="-1">前一頁</a>
+							</li>
+							<li class="page-item disabled"><a class="page-link" href="#">1</a></li>
+							<li class="page-item disabled">
+								<a class="page-link" href="#" tabindex="-1">下一頁</a>
+							</li>
+							<li class="page-item disabled">
+								<a class="page-link" href="#" tabindex="-1">最後頁</a>
+							</li>
+						<%}else if(nowPage == 1) {%>
+							<li class="page-item disabled">
+								<a class="page-link" href="#" tabindex="-1">最前頁</a>
+							</li>
+							<li class="page-item disabled">
+								<a class="page-link" href="#" tabindex="-1">前一頁</a>
+							</li>
+							<li class="page-item disabled"><a class="page-link" href="#">1</a></li>
+							<li class="page-item">
+								<a class="page-link" href="/patient/list?page=2">下一頁</a>
+							</li>
+							<li class="page-item">
+								<a class="page-link" href="/patient/list?page=<%=maxPage%>">最後頁</a>
+							</li>
+						<%}else if(nowPage == maxPage) {%>
+							<li class="page-item">
+								<a class="page-link" href="/patient/list?page=1" tabindex="-1">最前頁</a>
+							</li>
+							<li class="page-item">
+								<a class="page-link" href="/patient/list?page=<%=nowPage-1%>" tabindex="-1">前一頁</a>
+							</li>
+							<li class="page-item disabled"><a class="page-link" href="#"><%=nowPage%></a></li>
+							<li class="page-item disabled">
+								<a class="page-link" href="#" tabindex="-1">下一頁</a>
+							</li>
+							<li class="page-item disabled">
+								<a class="page-link" href="#" tabindex="-1">最後頁</a>
+							</li>
+						<%}else{%>
+							<li class="page-item">
+								<a class="page-link" href="/patient/list?page=1" tabindex="-1">最前頁</a>
+							</li>
+							<li class="page-item">
+								<a class="page-link" href="/patient/list?page=<%=nowPage-1%>" tabindex="-1">前一頁</a>
+							</li>
+							<li class="page-item disabled"><a class="page-link" href="#"><%=nowPage%></a></li>
+							<li class="page-item">
+								<a class="page-link" href="/patient/list?page=<%=nowPage+1%>">下一頁</a>
+							</li>
+							<li class="page-item">
+								<a class="page-link" href="/patient/list?page=<%=maxPage%>">最後頁</a>
+							</li>
+						<%}%>
+					</ul>
+				</nav>
+			</form>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,176 @@
+<html lang="en-US">
+
+<head>
+	<title>個人資料修改</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<!--圖標-->
+	<link rel="stylesheet" href="/stylesheets/userProfile.css" type="text/css">
+
+	</script>
+
+	<style>
+		.error {
+			color: red;
+		}
+	</style>
+
+</head>
+
+<body>
+	<h1>個人資料</h1>
+	<hr class="hr1">
+
+	<div class="acctDiv">
+		<%if(typeof user !== 'undefined' && user) {%>
+			<img src="<%=user.pic%>">
+		<%}%>
+		<br>
+		<a href="/logout"><input type="button" value="登出"></a>
+	</div>
+	<img src="/images/baby.png" id="n">
+
+	<form class="b">
+		<a href="/index"><input type="button" value="首頁"></a><br><br><br>
+		<a href="/user/profile"><input type="button" value="個人資料"></a><br><br><br>
+		<a href="/patient/list"><input type="button" value="病患檔案管理"></a><br><br><br>
+		<a href="/patient/edit"><input type="button" value="新增病患資料"></a><br><br><br>
+	</form>
+
+
+	<form class="c" action="/user/modify" onsubmit="return checkPW()" enctype="multipart/form-data" method="post">
+		<table>
+			<thead>
+				<tr>
+					<th>個人資料修改</th>
+				</tr>
+			</thead>
+			<tbody>
+				<%if(typeof message !== 'undefined' && message) {%>
+					<tr>
+						<td>
+							<font color="#FF0000">
+								<%=message%>
+							</font>
+						</td>
+					</tr>
+				<%}%>
+				<tr>
+					<td><font color="#FF0000">醫師帳號: </font>
+						<%if(typeof user !== 'undefined' && user) {%>
+							<input type="text" name="acct" value="<%=user.acct%>" disabled="disabled" required>
+						<%}%>
+					</td>
+				</tr>
+				<tr>
+					<td><font color="#FF0000">登入密碼: </font>
+						<%if(typeof user !== 'undefined' && user) {%>
+							<input type="password" name="pw" placeholder="請輸入密碼" id="psw" value="<%=user.pw%>" required>
+						<%}%>
+						<input type="checkbox" onclick="cbshow()">顯示密碼
+						<script>
+							function cbshow() {
+								var x = document.getElementById("psw");
+								if (x.type === "password") {
+									x.type = "text";
+								} else {
+									x.type = "password";
+								}
+							}
+						</script>
+						<div id="rule">
+							密碼規則:
+							<p id="lowercase" class="invalid">至少1個小寫字母</p>
+							<p id="uppercase" class="invalid">至少1個大寫字母</p>
+							<p id="number" class="invalid">至少1個數字</p>
+							<p id="length" class="invalid">至少8個數字/字母</p>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<td><font color="#FF0000">E -mail　: </font>
+						<%if(typeof user !== 'undefined' && user) {%>
+							<input type="text" name="email" value="<%=user.email%>" required>
+						<%}%>
+					</td>
+				</tr>
+				<tr>
+					<td>醫師名稱: 
+						<%if(typeof user !== 'undefined' && user) {%>
+							<input type="text" name="name" value="<%=user.name%>">
+						<%}%>
+					</td>
+				</tr>
+				<tr>
+					<td>年　　齡: 
+						<%if(typeof user !== 'undefined' && user) {%>
+							<input type="text" name="age" value="<%=user.age%>">
+						<%}%>
+					</td>
+				</tr>
+				<tr>
+					<td>性　　別: 
+						<%if(typeof user !== 'undefined' && user && user.sex == true) {%>
+							<input type="radio" name="sex" value="true" checked> 男
+							<input type="radio" name="sex" value="false"> 女
+						<%}else{%>
+							<input type="radio" name="sex" value="true"> 男
+							<input type="radio" name="sex" value="false" checked> 女
+						<%}%>
+					</td>
+				</tr>
+				<tr>
+					<td>所屬科室: 
+						<select name="DepartmentId">
+							<% for(var i=0; i<allDepartment.length; i++) { %>
+								<% if((user != null) && (user.DepartmentId == allDepartment[i].id)) {%>
+									<option value="<%=allDepartment[i].id%>" selected><%=allDepartment[i].name%></option>
+								<%} else {%>
+									<option value="<%=allDepartment[i].id%>"><%=allDepartment[i].name%></option>
+								<%}%>
+							<%}%>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<td>學　　位: 
+						<select name="DegreeId">
+							<% for(var i=0; i<allDegree.length; i++) { %>
+								<% if((user != null) && (user.DegreeId == allDegree[i].id)) {%>
+									<option value="<%=allDegree[i].id%>" selected><%=allDegree[i].name%></option>
+								<%} else {%>
+									<option value="<%=allDegree[i].id%>"><%=allDegree[i].name%></option>
+								<%}%>
+							<%}%>
+						</select>
+					</td>
+				</tr>
+				<tr>
+					<td>照片上傳: 
+						<%if(typeof user !== 'undefined' && user) {%>
+							<img src="<%=user.pic%>">
+						<%}%>
+						<input type="file" id="profile_pic" name="pic" accept=".jpg, .jpeg, .png">
+					</td>
+				</tr>
+				<tr>
+					<td>醫生簡介: 
+						<%if(typeof user !== 'undefined' && user) {%>
+							<textarea name="introduction" cols="50" rows="10"><%=user.introduction%></textarea>
+						<%}%>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<button class="" id="bb" type="submit" > 修改 </button>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</form>
+
+	<script src="../javascripts/register.js"></script>
+
+</body>
+<html>

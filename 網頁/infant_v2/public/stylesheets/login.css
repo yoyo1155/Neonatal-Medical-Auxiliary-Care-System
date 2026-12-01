@@ -1,0 +1,128 @@
+h1 {
+	font-size: 50px;
+	position: absolute;
+	top: 30%;
+	left: 15%;
+	height: 100px;
+	transform: translateY(-60%, -80%)
+}
+
+h5 {
+	position: absolute;
+	top: 42%;
+	left: 20%;
+	height: 100px;
+	transform: translateY(-50%, -70%)
+}
+
+.b {
+	position: absolute;
+	top: 230px;
+	left: 900px;
+	bottom: 0px;
+	right: 50px;
+	margin: auto;
+}
+
+input[type=text], input[type=password],
+select {
+	width: 300px;
+	/*輸入框大小*/
+	padding: 10px;
+	margin: 10px 0;
+	display: inline-block;
+	border: 3px solid rgb(1, 0, 0);
+	border-radius: 4px;
+	box-sizing: border-box;
+}
+
+button, input[type=button],
+select {
+	position: absolute;
+	top: 25%;
+	left: 0%;
+	background-color: #ffffff;
+	border: 3px solid rgb(1, 0, 0);
+	border-radius: 4px;
+	color: black;
+	padding: 10px 130px;
+	text-align: center;
+	font-size: 18px;
+	font-weight: bold;
+	box-shadow: 0 5px rgb(1, 0, 0);
+	/*下邊粗*/
+}
+
+input[type=button]:hover {
+	background-color: #afecbb;
+}
+
+button:hover {
+	background-color: #afecbb;
+}
+
+a:link {
+	color: blue;
+	margin-left: 120px;
+}
+
+#g {
+	background-color: #ffffff;
+	position: absolute;
+	top: 48%;
+	left: 0%;
+	border: 3px solid rgb(1, 0, 0);
+	width: 300px;
+	border-radius: 4px;
+	color: black;
+	padding: 10px 105px;
+	text-align: center;
+	display: inline-block;
+	font-size: 18px;
+	font-weight: bold;
+	box-shadow: 0 5px rgb(1, 0, 0);
+	/*下邊粗*/
+}
+
+#g:hover {
+	background-color: #afecbb;
+}
+
+#rule {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	background-color: rgb(208, 207, 207);
+	padding: 20px;
+	font-size: 20px;
+	display: none;
+	position: absolute;
+	top: 240px;
+	left: 690px;
+}
+
+#rule h2 {
+	text-align: center;
+}
+
+.invalid {
+	color: red;
+}
+
+.valid {
+	color: rgb(0, 154, 0);
+}
+
+.invalid:before {
+	position: relative;
+	left: -5px;
+	content: "!";
+
+}
+
+.valid:before {
+	position: relative;
+	left: -5px;
+	content: "\2713";
+
+}

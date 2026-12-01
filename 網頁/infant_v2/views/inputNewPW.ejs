@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>輸入新密碼</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<!--圖標-->
+		<link rel="stylesheet" href="/stylesheets/login.css" type="text/css">
+
+	</head>
+	<body>
+		<h1>使用者重新設定密碼</h1>
+		<h5>請輸入使用者的新的密碼來重新設定密碼</h5>
+
+		<div id="rule">
+			密碼規則:
+			<p id="lowercase" class="invalid">至少1個小寫字母</p>
+			<p id="uppercase" class="invalid">至少1個大寫字母</p>
+			<p id="number" class="invalid">至少1個數字</p>
+			<p id="length" class="invalid">至少8個數字/字母</p>
+		</div>
+
+		<form action="/user/changePW" class="b" method="post">
+			
+			<input type="password" name="pw" placeholder="新密碼" id="psw" required>
+			<input type="checkbox" onclick="cbshow()">顯示密碼
+			<script>
+				function cbshow() {
+					var x = document.getElementById("psw");
+					if (x.type === "password") {
+						x.type = "text";
+					} else {
+						x.type = "password";
+					}
+				}
+			</script>
+			<button class="" id="bb" type="submit" > 儲存 </button><br><br>
+			<a href="/"><input type="button" value="返回" id="g"></a><br><br><br>
+			<font color="#FF0000">
+				<%if(typeof message !== 'undefined' && message) {%>
+					<%=message%>
+				<%}%>
+			</font>
+		</form>
+
+		<script src="../javascripts/register.js"></script>
+	</body>
+</html>

@@ -1,0 +1,265 @@
+<html lang="en-US">
+
+<head>
+	<title>上傳介面</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-KyZXEAg3QhqLMpG8r+8fhAXLRk2vvoC2f3B09zVXn8CA5QIVfZOJ3BCsw2P0p/We" crossorigin="anonymous">
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-U1DAWAznBHeqEIlVSCgzq+c9gqGAJn5c/t99JyeKa9xxaYpSvHU5awsuZVVFIhvj" crossorigin="anonymous"></script>
+	<script src = "https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"> </script>
+	<script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js"
+		integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+"
+		crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="/stylesheets/uploadPage.css" type="text/css">
+</head>
+
+<body>
+	<h1>上傳介面</h1>
+	<hr class="hr1">
+
+	<div class="acctDiv">
+		<%if(typeof user !== 'undefined' && user) {%>
+			<img src="<%=user.pic%>">
+		<%}%>
+		<br>
+		<a href="/logout"><input type="button" value="登出"></a>
+	</div>
+	<img src="/images/baby.png" id="n">
+
+	<form class="b">
+		<a href="/index"><input type="button" value="首頁"></a><br><br><br>
+		<a href="/user/profile"><input type="button" value="個人資料"></a><br><br><br>
+		<a href="/patient/list"><input type="button" value="病患檔案管理"></a><br><br><br>
+		<a href="/patient/edit"><input type="button" value="新增病患資料"></a><br><br><br>
+	</form>
+
+	<div class="nameid">
+		姓名:<input type="text" size="20" maxlength="10" name="name" value="<%=patient.name%>" style="font-size:18px;" disabled="disabled">
+		患者ID:<input type="text" size="20" maxlength="10" name="id" value="<%=patient.id%>" style="font-size:18px;" disabled="disabled">
+		<%if(typeof message !== 'undefined' && message) {%>
+			<font color="#FF0000">
+				<%=message%>
+			</font>
+		<%}%>
+	</div>
+	<hr class="line1" size="5px" align="center" width="1200">
+
+	<form action="/patient/saveMedRec" enctype="multipart/form-data" method="post">
+		<div class="one">
+			<input type="text" name="PatientId" value="<%=patient.id%>" hidden>
+			<input type="text" name="PatientName" value="<%=patient.name%>" hidden>
+			<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 0){%>
+				<input type="text" name="MedicalRecordId" value="<%=patient.MedicalRecords[0].id%>" hidden>
+			<%}%>
+			<font size="5"><b>第一次資料</b></font>
+			<div class="空格">
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 0){%>
+					<font size="4"> 肺部影像已匯入 更改: 
+						<input type="file" name="pic" accept=".jpg, .jpeg, .png" required>
+					</font>
+					</br>
+					<button type="button" id="bb" data-bs-toggle="modal" data-bs-target="#img1Modal">
+						查看影像
+					</button>
+				<%}else{%>
+					<font size="4"> 肺部影像匯入 &nbsp;<input type="file" name="pic" accept=".jpg, .jpeg, .png" required></font>
+				<%}%>
+			</div>
+			<div>
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 0){%>
+					<font size="4"> 心率 &nbsp;<input type="text" size="15" name="rate" maxlength="15" value="<%=patient.MedicalRecords[0].rate%>" style="font-size:15px;"></font>
+				<%}else{%>
+					<font size="4"> 心率 &nbsp;<input type="text" size="15" name="rate" maxlength="15" style="font-size:15px;"></font>
+				<%}%>
+			</div>
+			<div>
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 0){%>
+					<font size="4"> 脈搏 &nbsp;<input type="text" size="15" name="pulse" maxlength="15" value="<%=patient.MedicalRecords[0].pulse%>" style="font-size:15px;"></font>
+				<%}else{%>
+					<font size="4"> 脈搏 &nbsp;<input type="text" size="15" name="pulse" maxlength="15" style="font-size:15px;"></font>
+				<%}%>
+			</div>
+			<div>
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 0){%>
+					<font size="4"> 血壓 &nbsp;<input type="text" size="15" name="pressure" maxlength="15" value="<%=patient.MedicalRecords[0].pressure%>" style="font-size:15px;"></font>
+				<%}else{%>
+					<font size="4"> 血壓 &nbsp;<input type="text" size="15" name="pressure" maxlength="15" style="font-size:15px;"></font>
+				<%}%>
+			</div>
+			<div>
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 0){%>
+					<font size="4"> 血氧 &nbsp;<input type="text" size="15" name="oxygen" maxlength="15" value="<%=patient.MedicalRecords[0].oxygen%>" style="font-size:15px;"></font>
+				<%}else{%>
+					<font size="4"> 血氧 &nbsp;<input type="text" size="15" name="oxygen" maxlength="15" style="font-size:15px;"></font>
+				<%}%>
+			</div>
+		</div>
+	
+		<div class="one1-1">
+			<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 0){%>
+				<button class="" id="bb" type="submit" > 再次分析 </button>
+			<%}else{%>
+				<button class="" id="bb" type="submit" > 分析 </button>
+			<%}%>
+		</div>
+
+	</form>
+
+	<div class="one1-2">
+		<font size="5"><b>結果分析輸出</b></font>
+		<p>
+		<div class="mytext">
+			<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 0){%>
+				<textarea class="mytext" rows="7" cols="60"><%=patient.MedicalRecords[0].Result.name%></textarea>
+			<%}else{%>
+				<textarea class="mytext" rows="7" cols="60"></textarea>
+			<%}%>
+		</div>
+		</p>
+	</div>
+
+	<div class="one1-3">
+		<div>
+			<form action="/patient/deny" method="post">
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 0){%>
+					<input type="text" name="PatientId" value="<%=patient.id%>" hidden>
+					<input type="text" name="PatientName" value="<%=patient.name%>" hidden>
+					<input type="text" name="MedicalRecordId" value="<%=patient.MedicalRecords[0].id%>" hidden>
+					<button class="" id="bb" type="submit"> 否決 </button>
+				<%}%>
+			</form>
+		</div>
+	</div>
+
+	<hr class="line2" size="5px" align="center" width="1200">
+	<form action="/patient/saveMedRec" enctype="multipart/form-data" method="post">
+		<div class="two">
+			<input type="text" name="PatientId" value="<%=patient.id%>" hidden>
+			<input type="text" name="PatientName" value="<%=patient.name%>" hidden>
+			<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 1){%>
+				<input type="text" name="MedicalRecordId" value="<%=patient.MedicalRecords[1].id%>" hidden>
+			<%}%>
+			<font size="5"><b>第二次資料</b></font>
+			<div class="空格1">
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 1){%>
+					<font size="4"> 肺部影像已匯入 更改: 
+						<input type="file" name="pic" accept=".jpg, .jpeg, .png" required>
+					</font>
+					</br>
+					<button type="button" id="bb" data-bs-toggle="modal" data-bs-target="#img2Modal">
+						查看影像
+					</button>
+				<%}else{%>
+					<font size="4"> 肺部影像匯入 &nbsp;<input type="file" name="pic" accept=".jpg, .jpeg, .png" required></font>
+				<%}%>
+			</div>
+			<div>
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 1){%>
+					<font size="4"> 心率 &nbsp;<input type="text" size="15" name="rate" maxlength="15" value="<%=patient.MedicalRecords[1].rate%>" style="font-size:15px;"></font>
+				<%}else{%>
+					<font size="4"> 心率 &nbsp;<input type="text" size="15" name="rate" maxlength="15" style="font-size:15px;"></font>
+				<%}%>
+			</div>
+			<div>
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 1){%>
+					<font size="4"> 脈搏 &nbsp;<input type="text" size="15" name="pulse" maxlength="15" value="<%=patient.MedicalRecords[1].pulse%>" style="font-size:15px;"></font>
+				<%}else{%>
+					<font size="4"> 脈搏 &nbsp;<input type="text" size="15" name="pulse" maxlength="15" style="font-size:15px;"></font>
+				<%}%>
+			</div>
+			<div>
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 1){%>
+					<font size="4"> 血壓 &nbsp;<input type="text" size="15" name="pressure" maxlength="15" value="<%=patient.MedicalRecords[1].pressure%>" style="font-size:15px;"></font>
+				<%}else{%>
+					<font size="4"> 血壓 &nbsp;<input type="text" size="15" name="pressure" maxlength="15" style="font-size:15px;"></font>
+				<%}%>
+			</div>
+			<div>
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 1){%>
+					<font size="4"> 血氧 &nbsp;<input type="text" size="15" name="oxygen" maxlength="15" value="<%=patient.MedicalRecords[1].oxygen%>" style="font-size:15px;"></font>
+				<%}else{%>
+					<font size="4"> 血氧 &nbsp;<input type="text" size="15" name="oxygen" maxlength="15" style="font-size:15px;"></font>
+				<%}%>
+			</div>
+		</div>
+
+		<div class="two2-1">
+			<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 1){%>
+				<button class="" id="bb" type="submit" > 再次分析 </button>
+			<%}else{%>
+				<button class="" id="bb" type="submit" > 分析 </button>
+			<%}%>
+		</div>
+	</form>
+
+	<div class="two2-2">
+		<font size="5"><b>結果分析輸出</b></font>
+		<p>
+		<div class="mytext">
+			<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 1){%>
+				<textarea class="mytext" rows="7" cols="60"><%=patient.MedicalRecords[1].Result.name%></textarea>
+			<%}else{%>
+				<textarea class="mytext" rows="7" cols="60"></textarea>
+			<%}%>
+		</div>
+		</p>
+	</div>
+
+	<div class="two2-3">
+		<div>
+			<form action="/patient/deny" method="post">
+				<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 1){%>
+					<input type="text" name="PatientId" value="<%=patient.id%>" hidden>
+					<input type="text" name="PatientName" value="<%=patient.name%>" hidden>
+					<input type="text" name="MedicalRecordId" value="<%=patient.MedicalRecords[1].id%>" hidden>
+					<button class="" id="bb" type="submit" > 否決 </button>
+				<%}%>
+			</form>
+		</div>
+	</div>
+	<hr class="line3" size="5px" align="center" width="1200">
+	<div class="網址">
+		<font size="5"><b>網址</b></font>
+		<p>
+
+		</p>
+	</div>
+
+	<div class="modal fade" id="img1Modal" tabindex="-1" aria-labelledby="LungImage1" aria-hidden="true">
+		<div class="modal-dialog modal-fullscreen">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="LungImage1">第一張 肺部影像</h5>
+				</div>
+				<div class="modal-body">
+					<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 0){%>
+						<img src="<%=patient.MedicalRecords[0].pic%>">
+					<%}%>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="img2Modal" tabindex="-1" aria-labelledby="LungImage2" aria-hidden="true">
+		<div class="modal-dialog modal-fullscreen">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="LungImage2">第二張 肺部影像</h5>
+				</div>
+				<div class="modal-body">
+					<%if(typeof patient.MedicalRecords !== 'undefined' && patient.MedicalRecords && patient.MedicalRecords.length > 1){%>
+						<img src="<%=patient.MedicalRecords[1].pic%>">
+					<%}%>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">關閉</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</body>
+<html>

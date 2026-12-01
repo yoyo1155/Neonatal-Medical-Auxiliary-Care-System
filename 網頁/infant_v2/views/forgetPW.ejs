@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>忘記密碼</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!--圖標-->
+    <link rel="stylesheet" href="/stylesheets/login.css" type="text/css">
+
+  </head>
+  <body>
+    <h1>使用者忘記設定密碼</h1>
+    <h5>請輸入使用者的帳號以及電子郵件來進行驗證</h5>
+
+    <form action="/checkInfo" class="b" method="post">
+        <input id="inp1" type="text" name="acct"  placeholder="帳號" /><br>
+        <input id="inp2" type="text" name="email"  placeholder="電子郵件" /><br>
+        <button class="" id="bb" type="submit" > 驗證 </button><br><br>
+        <a href="/"><input type="button" value="返回" id="g"></a><br><br><br>
+        <font color="#FF0000">
+          <%if(typeof message !== 'undefined' && message) {%>
+            <%=message%>
+          <%}%>
+        </font>
+    </form>
+  </body>
+</html>

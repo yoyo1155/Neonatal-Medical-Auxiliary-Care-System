@@ -1,0 +1,32 @@
+{
+  "development": {
+    "database": "infant",
+    "username": "root",
+    "password": "root",
+    "host": "127.0.0.1",
+    "dialect": "mysql",
+    "timezone": "+08:00",
+    "secretKey": "ad205aa5ee4e5dda4343612242f10410ab3ed84eb6da1b343b8fbe1b9f0cd0a3",
+    "predictUrl": "http://127.0.0.1:5000/predict"
+  },
+  "test": {
+    "database": "infant",
+    "username": "Infant",
+    "password": "Infant@0@@",
+    "host": "localhost",
+    "dialect": "mysql",
+    "timezone": "+08:00",
+    "secretKey": "ad205aa5ee4e5dda4343612242f64851ab3ed84eb6da1b343b8fbe1b9f0cd0a3",
+    "predictUrl": "http://127.0.0.1:5000/predict"
+  },
+  "production": {
+    "database": "infant",
+    "username": "Infant",
+    "password": "Infant@0@@",
+    "host": "localhost",
+    "dialect": "mysql",
+    "timezone": "+08:00",
+    "secretKey": "ad205aa5ee4e5dda4343612242f64851ab3ed84eb6da1b343b8fbe1b9f0cd0a3",
+    "predictUrl": "http://localhost:3001/getResult"
+  }
+}

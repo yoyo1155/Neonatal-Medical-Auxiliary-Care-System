@@ -1,0 +1,138 @@
+h1 {
+    position: absolute;
+    font-size: 45px;
+    top: 5%;
+    left: 30%;
+    height: 100px;
+    transform: translateY(-50%, -70%);
+}
+
+.hr1 {
+    position: absolute;
+    top: 18%;
+    left: 20%;
+    transform: translateY(-50%, -70%);
+    width: 700px;
+    border: 0;
+    padding-top: 1px;
+    background: linear-gradient(to right, transparent, #151521, transparent);
+}
+
+#n {
+    height: 180px;
+    width: 230px;
+    position: absolute;
+    top: 15%;
+    left: 1.5%;
+    transform: translateY(-60%);
+}
+
+.self {
+    position: absolute;
+    top: 5%;
+    left: 90%;
+    transform: translateY(-60%, -20%);
+}
+
+input[type=button], button,
+select {
+    background-color: #ffffff;
+    border: 3px solid rgb(1, 0, 0);
+    border-radius: 6px;
+    color: black;
+    width: 200px;
+    text-align: center;
+    display: inline-block;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 5px rgb(1, 0, 0);
+    /*下邊粗*/
+}
+
+input[type=button]:hover {
+    background-color: #afecbb;
+}
+
+button:hover {
+    background-color: #afecbb;
+}
+
+.c {
+    position: absolute;
+    top: 26%;
+    left: 22%;
+    transform: translateY(-60%, -80%);
+}
+
+table,
+td {
+    border: 1px solid #333;
+    width: 950px;
+    height: 45px;
+    font-size: x-large;
+}
+
+thead,
+tfoot {
+    background-color: rgb(179, 179, 179);
+    ;
+}
+
+select {
+    width: 100px;
+    padding: 2px;
+    border: 1px solid #333;
+    border-radius: 3px;
+    box-shadow: 0 0px;
+
+}
+
+option {
+    appearance: none;
+    background: rgb(255, 255, 255);
+    position: absolute;
+}
+
+#bb {
+    height: 30px;
+    width: 100px;
+    border: none;
+    box-shadow: 5px 5px 5px -2px rgb(0, 0, 0), 0px 0px 1px 2px rgb(0, 0, 0) inset;
+    margin-left: 330px;
+}
+
+#rule {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: rgb(208, 207, 207);
+    padding: 20px;
+    font-size: 20px;
+    display: none;
+}
+
+#rule h2 {
+    text-align: center;
+}
+
+.invalid {
+    color: red;
+}
+
+.valid {
+    color: rgb(0, 154, 0);
+}
+
+.invalid:before {
+    position: relative;
+    left: -5px;
+    content: "!";
+
+}
+
+.valid:before {
+    position: relative;
+    left: -5px;
+    content: "\2713";
+
+}

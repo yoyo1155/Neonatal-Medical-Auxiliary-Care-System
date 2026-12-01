@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+	<head>
+
+		<title>首頁</title>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<script defer src="https://use.fontawesome.com/releases/v5.0.10/js/all.js"
+				integrity="sha384-slN8GvtUJGnv6ca26v8EzVaR9DC58QEwsIk9q1QXdCU8Yu8ck/tL/5szYlBbqmS+"
+				crossorigin="anonymous"></script>
+		<!--圖標-->
+		<link rel="stylesheet" href="/stylesheets/index.css" type="text/css">
+	</head>
+
+	<body>
+		<div class="acctDiv">
+			<%if(typeof user !== 'undefined' && user) {%>
+				<img src="<%=user.pic%>">
+			<%}%>
+			<br>
+			<a href="/logout"><input type="button" value="登出"></a>
+		</div>
+		<img src="/images/baby.png" id="n">
+
+		<form class="b">
+			<a href="/index"><input type="button" value="首頁"></a><br><br><br>
+			<a href="/user/profile"><input type="button" value="個人資料"></a><br><br><br>
+			<a href="/patient/list"><input type="button" value="病患檔案管理"></a><br><br><br>
+			<a href="/patient/edit"><input type="button" value="新增病患資料"></a><br><br><br>
+		</form>
+	</body>
+<html>
