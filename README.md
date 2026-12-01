@@ -44,3 +44,17 @@ flowchart TD
 ### 肺部影像上傳與結果畫面
 
 ![虛構病患的肺部影像上傳畫面，顯示兩次資料輸入區與示範判讀結果](docs/images/medical-record.png)
+
+## 把專案搬到自己的電腦，接一個獨立的 MySQL 開發資料庫。
+
+1.在自己的 MySQL 8.0.18 或更新版本，以管理員身分執行以下 SQL。`CREATE USER` 會回傳產生的密碼，下一步會用到它。建立帳號 · 資料庫權限
+
+CREATE DATABASE infant CHARACTER SET utf8mb4;
+CREATE USER 'nmac_app'@'127.0.0.1' IDENTIFIED BY RANDOM PASSWORD;
+GRANT SELECT, INSERT, UPDATE, CREATE, REFERENCES
+  ON infant.* TO 'nmac_app'@'127.0.0.1';
+
+2.在你自己的專案副本，把 development 裡的 host 設為 127.0.0.1、`database` 設為 infant、`username` 設為 nmac_app，並把產生的密碼填到 password。
+
+3.在 網頁/infant_v2 執行 npm start。程式會建立六張表並加入初始資料。開啟 http://localhost:3000/register 建立測試帳號，就能先驗證註冊和登入，這兩項功能不需要影像模型。
+
